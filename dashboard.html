@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDR CRM | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-page="dashboard">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo"><i class="fa-solid fa-bullseye"></i> SDR CRM</div>
+      <nav>
+        <a class="active" href="dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <a href="leads.html"><i class="fa-solid fa-address-book"></i> Leads</a>
+        <a href="cadastro.html"><i class="fa-solid fa-user-plus"></i> Cadastro</a>
+        <a href="#" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="panel topbar">
+        <div>
+          <h1>Dashboard Executivo</h1>
+          <p id="welcomeUser" class="muted"></p>
+        </div>
+      </header>
+
+      <section class="cards-grid">
+        <article class="panel metric-card"><h3>Total de Leads</h3><p id="totalLeads">0</p></article>
+        <article class="panel metric-card"><h3>WhatsApp</h3><p id="countWhatsApp">0</p></article>
+        <article class="panel metric-card"><h3>Email</h3><p id="countEmail">0</p></article>
+        <article class="panel metric-card"><h3>Chat + Ligação</h3><p id="countChatCall">0</p></article>
+      </section>
+
+      <section class="charts-grid">
+        <article class="panel">
+          <h3>Leads por Canal</h3>
+          <canvas id="channelChart"></canvas>
+        </article>
+        <article class="panel">
+          <h3>Evolução de Cadastros</h3>
+          <canvas id="timelineChart"></canvas>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h3>Leads por Usuário</h3>
+        <ul id="userLeadList" class="user-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

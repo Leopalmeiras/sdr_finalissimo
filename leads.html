@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDR CRM | Leads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+<body data-page="leads">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo"><i class="fa-solid fa-bullseye"></i> SDR CRM</div>
+      <nav>
+        <a href="dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <a class="active" href="leads.html"><i class="fa-solid fa-address-book"></i> Leads</a>
+        <a href="cadastro.html"><i class="fa-solid fa-user-plus"></i> Cadastro</a>
+        <a href="#" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="panel topbar topbar-actions">
+        <div>
+          <h1>Gestão de Leads</h1>
+          <p class="muted">Filtros, ordenação, edição e exportação.</p>
+        </div>
+        <button id="exportBtn" class="btn btn-primary"><i class="fa-solid fa-file-excel"></i> Exportar para Excel</button>
+      </header>
+
+      <section class="panel filters">
+        <label for="searchInput">Buscar por nome/empresa</label>
+        <input id="searchInput" type="text" placeholder="Digite para buscar..." />
+
+        <label for="originFilter">Origem</label>
+        <select id="originFilter">
+          <option value="">Todas</option>
+          <option>WhatsApp</option>
+          <option>Email</option>
+          <option>Chat</option>
+          <option>Ligação</option>
+        </select>
+      </section>
+
+      <section class="panel table-panel">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="name">Nome</th>
+              <th data-sort="company">Empresa</th>
+              <th data-sort="cnpj">CNPJ</th>
+              <th data-sort="contact">Contato</th>
+              <th data-sort="origin">Origem</th>
+              <th data-sort="ownerName">Responsável</th>
+              <th data-sort="createdAt">Data</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="leadsTableBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

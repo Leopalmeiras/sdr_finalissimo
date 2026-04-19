@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDR CRM | Cadastro de Lead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="cadastro">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo"><i class="fa-solid fa-bullseye"></i> SDR CRM</div>
+      <nav>
+        <a href="dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <a href="leads.html"><i class="fa-solid fa-address-book"></i> Leads</a>
+        <a class="active" href="cadastro.html"><i class="fa-solid fa-user-plus"></i> Cadastro</a>
+        <a href="#" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="panel topbar">
+        <h1>Cadastro de Lead</h1>
+      </header>
+
+      <section class="panel form-panel">
+        <form id="leadForm" class="form-grid two-columns">
+          <label for="leadName">Nome do lead</label>
+          <input id="leadName" type="text" required />
+
+          <label for="leadCompany">Empresa</label>
+          <input id="leadCompany" type="text" required />
+
+          <label for="leadCnpj">CNPJ</label>
+          <input id="leadCnpj" type="text" placeholder="00.000.000/0000-00" required />
+
+          <label for="leadContact">Contato (telefone ou email)</label>
+          <input id="leadContact" type="text" required />
+
+          <label for="leadOrigin">Origem do lead</label>
+          <select id="leadOrigin" required>
+            <option value="">Selecione</option>
+            <option>WhatsApp</option>
+            <option>Email</option>
+            <option>Chat</option>
+            <option>Ligação</option>
+          </select>
+
+          <label for="leadOwner">Responsável</label>
+          <input id="leadOwner" type="text" disabled />
+
+          <button type="submit" class="btn btn-primary full-width">Salvar Lead</button>
+        </form>
+
+        <p id="leadMessage" class="status-message" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
